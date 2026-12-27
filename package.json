@@ -1,0 +1,12 @@
+{
+  "name": "junior-de-taubate",
+  "version": "1.0.0",
+  "description": "Cole a vaga e descubra se o júnior é de verdade ou de Taubaté",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "teste": "node --test \"testes/*.test.js\"",
+    "servir": "node servidor.js"
+  }
+}

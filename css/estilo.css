@@ -1,0 +1,65 @@
+@font-face { font-family: Inter; src: url(../fontes/Inter-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Mr De Haviland"; src: url(../fontes/MrDeHaviland-Regular.woff2) format("woff2"); font-display: swap; }
+:root { color-scheme: dark; --fundo: #070506; --caixa: #110d10; --linha: #2a2127; --texto: #fff; --fraco: #b3abb0; --rosa: #ff1fa8; --claro: #ff8fd2; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 400 17px/1.55 Inter, "Segoe UI", Roboto, Arial, sans-serif; }
+.topo, main, footer { max-width: 1120px; margin: 0 auto; padding-inline: 24px; }
+.topo { display: flex; align-items: center; gap: 12px; padding-block: 24px; font-weight: 600; }
+h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; margin: 0 0 16px; text-wrap: balance; }
+h2 { font-size: 28px; letter-spacing: -.02em; margin: 0; }
+h3 { font-size: 18px; margin: 40px 0 12px; }
+p { margin: 0; }
+a { color: var(--claro); }
+.fraco { color: var(--fraco); }
+.miudo { font-size: 14px; }
+:focus-visible { outline: 2px solid var(--claro); outline-offset: 3px; }
+
+.inicio { display: grid; grid-template-columns: 1fr 420px; gap: 72px; align-items: start; padding-block: 40px 96px; }
+.aviso { min-height: 1.5em; font-size: 15px; color: var(--claro); }
+button { font: inherit; cursor: pointer; border: 0; border-radius: 12px; color: var(--texto); background: none; }
+.rotulo { display: block; font-weight: 600; margin: 28px 0 8px; }
+textarea, select { font: inherit; font-size: 16px; color: var(--texto); background: var(--caixa); border: 1px solid var(--linha); border-radius: 12px; }
+textarea { display: block; width: 100%; padding: 14px 16px; resize: vertical; line-height: 1.5; }
+textarea::placeholder { color: var(--fraco); }
+select { padding: 9px 12px; }
+.linha { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 16px; }
+.nivel { color: var(--fraco); font-size: 15px; }
+.principal { padding: 15px 28px; font-weight: 700; font-size: 18px; color: #14030c; background: #ff8fd2; transition: background .2s; }
+.principal:hover { background: #ffb4e0; }
+.principal:disabled { opacity: .55; cursor: wait; }
+.discreto { color: var(--claro); padding: 8px 10px; text-decoration: underline; text-underline-offset: 3px; }
+.exemplos { margin-top: 20px; font-size: 15px; }
+.cartao { display: grid; gap: 12px; }
+#previa { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 18px; display: block; }
+.dupla { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
+.centro { text-align: center; }
+.cartao .aviso:empty { display: none; }
+progress { width: 100%; height: 6px; accent-color: var(--rosa); }
+
+#resultado, .como { border-top: 1px solid var(--linha); padding-block: 56px; }
+#titulo { font-size: clamp(32px, 5vw, 48px); }
+#titulo.verdade { color: #4fe0a5; } #titulo.disfarce { color: #ffd05a; } #titulo.taubate { color: #ff7cc7; }
+.motivos { list-style: none; padding: 0; margin: 28px 0 0; max-width: 760px; }
+.motivos li { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+.motivos b { font-size: 19px; }
+.motivos p { grid-column: 1; color: var(--fraco); }
+.pontos { color: var(--claro); font-weight: 600; font-variant-numeric: tabular-nums; }
+.colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; max-width: 900px; margin-bottom: 32px; }
+.colunas ul { margin: 0; padding-left: 20px; color: var(--fraco); }
+details { border-block: 1px solid var(--linha); padding-block: 16px; }
+summary { cursor: pointer; font-weight: 600; }
+.texto { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--fraco); max-height: 420px; overflow: auto; margin-top: 12px; }
+mark { background: #ff8fd2; color: #14030c; border-radius: 4px; padding: 1px 4px; }
+#bloco-corrigida textarea { margin-top: 12px; }
+.como p { max-width: 75ch; margin-top: 14px; }
+footer { border-top: 1px solid var(--linha); padding-block: 28px 40px; font-size: 15px; }
+.assinatura { font: 34px/1 "Mr De Haviland", cursive; color: var(--claro); margin-left: 6px; }
+
+@media (max-width: 900px) {
+  .inicio { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 8px 56px; }
+  .cartao { max-width: 460px; width: 100%; margin-inline: auto; }
+  .colunas { grid-template-columns: 1fr; }
+  .linha .principal { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

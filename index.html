@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Júnior de Taubaté</title>
+<meta name="description" content="Cole a vaga e descubra se o júnior é de verdade ou de Taubaté. O texto não sai do seu navegador.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070506">
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="topo"><img src="img/pantera.webp" alt="" width="44" height="42"><span>Júnior de Taubaté</span></header>
+
+<main>
+  <section class="inicio">
+    <div class="lado">
+      <h1>Essa vaga é júnior mesmo?</h1>
+      <p class="fraco">Cole o texto da vaga e descubra se ela é de verdade ou de Taubaté.</p>
+      <label class="rotulo" for="vaga">Texto da vaga</label>
+      <textarea id="vaga" rows="12" maxlength="30000" spellcheck="false" placeholder="Cole aqui o título e a descrição inteira"></textarea>
+      <div class="linha">
+        <button class="principal" id="julgar" type="button">Dar o veredito</button>
+        <label class="nivel">A vaga é de <select id="nivel"><option value="">ver pelo texto</option><option value="junior">júnior</option><option value="estagio">estágio</option></select></label>
+      </div>
+      <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+      <p class="fraco miudo">O texto é lido no seu navegador e não é enviado a ninguém.</p>
+      <p class="exemplos">Sem vaga na mão? Teste com uma inventada: <span id="exemplos"></span></p>
+    </div>
+    <div class="cartao">
+      <canvas id="previa" width="1080" height="1350" role="img" aria-label="Selo do veredito"></canvas>
+      <button class="principal" id="baixar-gif" type="button">Baixar GIF</button>
+      <progress id="andamento" max="1" value="0" hidden></progress>
+      <p class="aviso" id="aviso-gif" role="status" aria-live="polite"></p>
+      <div class="dupla"><button class="discreto" id="baixar-png" type="button">Imagem parada</button><button class="discreto" id="copiar-post" type="button">Copiar texto do post</button></div>
+      <p class="fraco miudo centro">O selo não mostra o nome da empresa.</p>
+    </div>
+  </section>
+
+  <section id="resultado" hidden>
+    <h2 id="titulo" tabindex="-1"></h2>
+    <p class="fraco" id="resumo"></p>
+    <ul class="motivos" id="motivos"></ul>
+    <div class="colunas">
+      <div id="bloco-bons"><h3>Pontos bons</h3><ul id="bons"></ul></div>
+      <div id="bloco-perguntas"><h3>Pergunte antes de aceitar</h3><ul id="perguntas"></ul></div>
+    </div>
+    <details open><summary>Onde está na vaga</summary><div class="texto" id="marcado"></div></details>
+    <div id="bloco-corrigida">
+      <h3>Versão corrigida, para mandar ao RH</h3>
+      <p class="fraco miudo">É uma sugestão automática. Leia antes de usar.</p>
+      <textarea id="corrigida" rows="10" readonly aria-label="Versão corrigida da vaga"></textarea>
+      <button class="discreto" id="copiar" type="button">Copiar vaga corrigida</button>
+    </div>
+  </section>
+
+  <section class="como">
+    <h2>Como o veredito sai</h2>
+    <p class="fraco">Cada exigência soma pontos, até 100. Abaixo de 25 é júnior de verdade, de 25 a 54 é pleno disfarçado e de 55 em diante é de Taubaté. O que a vaga chama de diferencial pesa menos. É uma opinião bem-humorada com regras fixas, não um laudo: ela pode errar, então leia a vaga.</p>
+    <p class="fraco">Os anos pedidos pelas certificações vêm das próprias entidades: <a href="https://www.isc2.org/certifications/cissp/cissp-experience-requirements" target="_blank" rel="noopener noreferrer">CISSP</a>, <a href="https://www.isc2.org/certifications/ccsp/ccsp-experience-requirements" target="_blank" rel="noopener noreferrer">CCSP</a>, <a href="https://www.isaca.org/credentialing/cism/get-cism-certified" target="_blank" rel="noopener noreferrer">CISM</a>, <a href="https://www.isaca.org/credentialing/cisa/get-cisa-certified" target="_blank" rel="noopener noreferrer">CISA</a>, <a href="https://www.isaca.org/credentialing/crisc/get-crisc-certified" target="_blank" rel="noopener noreferrer">CRISC</a> e <a href="https://www.pmi.org/certifications/project-management-pmp" target="_blank" rel="noopener noreferrer">PMP</a>.</p>
+  </section>
+</main>
+
+<footer><span>Powered by</span> <span class="assinatura">Mariana BS</span><p class="fraco miudo">“De Taubaté” é gíria para coisa de mentira. Taubaté, a cidade, é de verdade e não tem culpa.</p></footer>
+<script src="js/regras.js"></script>
+<script src="js/selo.js"></script>
+<script src="js/gif.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
